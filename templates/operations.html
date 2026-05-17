@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Операции</title>
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+<body>
+<div class="container">
+    <h1>Операции</h1>
+    <a href="/add_category">
+        Добавить категорию
+    </a>
+    <br><br>
+    <a href="/add_operation">
+        Добавить операцию
+    </a>
+    <br><br>
+    <a href="/operations?currency=RUB">RUB</a>
+    <a href="/operations?currency=USD">USD</a>
+    <a href="/operations?currency=EUR">EUR</a>
+    <table>
+        <tr>
+            <th>Дата</th>
+            <th>Сумма</th>
+            <th>Тип</th>
+            <th>Категория</th>
+        </tr>
+        {% for op in operations %}
+        <tr>
+            <td>{{ op.date }}</td>
+            <td>{{ op.sum }} {{ currency }}</td>
+            <td>{{ op.type }}</td>
+            <td>{{ op.category }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/logout">
+        Выход
+    </a>
+</div>
+</body>
+</html>

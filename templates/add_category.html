@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Категория</title>
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+<body>
+<div class="container">
+    <h1>Добавление категории</h1>
+    <form method="post">
+        <input
+            type="text"
+            name="name"
+            placeholder="Название категории"
+        >
+        <button type="submit">
+            Добавить
+        </button>
+    </form>
+    <div class="error">
+        {{ error }}
+    </div>
+</div>
+</body>
+</html>
